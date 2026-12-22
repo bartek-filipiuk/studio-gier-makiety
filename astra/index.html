@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hopla Games — Małe studio, wielkie psoty</title>
+<meta name="theme-color" content="#ffce23">
+<meta name="description" content="Cztery osoby i jeden kot. Niezależne studio gier z Wrocławia. Złap gwiazdki, poznaj nasze gry i zajrzyj do Creative Lab.">
+<link rel="icon" href="icon.svg">
+<link rel="preload" as="image" href="assets/hop.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="play.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="star" viewBox="0 0 100 100">
+ <path id="shape" d="M47 6Q50 0 54 7L65 32 92 35Q100 36 94 42L74 61 79 88Q80 95 73 92L50 79 25 92Q19 94 20 87L25 61 5 41Q0 35 8 34L35 32Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+ <use href="#shape" x="-2" y="4" fill="currentColor"/>
+ <use href="#shape" fill="var(--star,#ff4326)"/>
+ <path d="M40 34L49 14M15 42L29 40" stroke="#fff4d8" stroke-width="4" stroke-linecap="round"/>
+ <path d="M41 49Q41 44 44 44T47 49V58Q47 64 44 64T41 58ZM54 49Q54 44 57 44T60 49V58Q60 64 57 64T54 58Z" fill="#12110d"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 32 32"><path d="M16 3V28M5 17L16 28L27 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10A8.3 8.3 0 1 1 5 17M3 4V11H10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"/></symbol>
+<symbol id="spark" viewBox="0 0 50 65"><path d="M23 1C21 23 19 29 1 33C20 36 21 41 25 64C27 42 30 36 49 32C28 28 28 24 23 1Z"/></symbol>
+</defs>
+</svg>
+<header>
+ <a class="brand" href="#start" aria-label="Hopla Games — początek"><img src="icon.svg" width="60" height="51" alt=""><span>Hopla<br>Games</span></a>
+ <div class="tools">
+  <button id="sound" class="round" aria-label="Dźwięk" aria-pressed="false" title="Włącz dźwięk"><i></i><i></i><i></i><i></i><i></i></button>
+  <button id="menuToggle" aria-expanded="false" aria-controls="menu"><span>Menu</span><i></i></button>
+ </div>
+</header>
+<nav id="menu" inert aria-label="Menu główne">
+ <div><a href="#start">Start</a><a href="#studio">Studio</a><a href="#gry">Gry</a><a href="#lab">Creative Lab</a><a href="#ekipa">Ekipa</a><a href="#kontakt">Kontakt</a></div>
+ <img src="assets/hop.webp" alt="">
+</nav>
+<main>
+<section id="start" class="intro">
+ <div class="pin">
+  <div class="hero">
+   <h1 aria-label="Hopla!">
+    <svg viewBox="0 0 1300 395" preserveAspectRatio="none" aria-hidden="true" class="word">
+     <g fill="currentColor" fill-rule="evenodd">
+      <path d="M0 71L99 51L115 177L157 168L143 44L226 30L258 339L181 355L167 254L126 263L139 366L42 392Z"/>
+      <path d="M366 14C462 4 504 61 509 163C515 278 474 319 391 328C305 337 267 285 257 185C246 84 277 23 366 14ZM372 104C351 105 352 139 356 179C360 222 365 245 385 243C407 241 410 217 405 172C402 132 396 102 372 104Z"/>
+      <path d="M515 9Q575 3 638 4C721 4 758 41 756 119Q754 229 625 227L627 314L526 316ZM619 87L622 155Q662 158 661 118Q661 82 619 87Z"/>
+      <path d="M777 7L874 13L854 238L895 241L862 326L751 319Z"/>
+      <path d="M990 22L1108 36L1111 363L1028 350L1030 297L976 289L960 339L876 328ZM1037 110L994 218L1032 223Z"/>
+      <path d="M1190 46L1300 69L1234 273L1157 258ZM1190 280C1265 289 1248 408 1168 389C1096 372 1113 270 1190 280Z"/>
+     </g>
+    </svg>
+   </h1>
+   <div class="decor" aria-hidden="true">
+    <svg class="whoosh" viewBox="0 0 960 470" preserveAspectRatio="none">
+     <g fill="currentColor">
+      <path d="M285 173Q150 183 5 222L279 186ZM220 212L94 241L249 215ZM267 153L161 172L267 160ZM292 276L99 340L289 289ZM301 299L211 333L305 305Z"/>
+      <path d="M702 175L818 136L724 180ZM711 198L955 169L733 210ZM725 224L850 218L728 231Z"/>
+      <path d="M344 337L284 395L351 345ZM637 363L714 411L631 372ZM664 350L841 417L674 361Z"/>
+     </g>
+    </svg>
+    <svg class="spark s1"><use href="#spark"/></svg><svg class="spark s2"><use href="#spark"/></svg><svg class="spark s3"><use href="#spark"/></svg><svg class="spark s4"><use href="#spark"/></svg>
+   </div>
+   <div class="shadow"></div>
+   <div class="flight">
+    <button id="cat" aria-label="Podrzuć Figla, kota Hopla Games"><img src="assets/hop.webp" fetchpriority="high" alt=""></button>
+   </div>
+   <div class="stars" role="group" aria-label="Złap pięć gwiazdek, klikając je">
+    <button class="target" aria-label="Złap gwiazdkę 1"><svg><use href="#star"/></svg></button>
+    <button class="target" aria-label="Złap gwiazdkę 2"><svg><use href="#star"/></svg></button>
+    <button class="target" aria-label="Złap gwiazdkę 3"><svg><use href="#star"/></svg></button>
+    <button class="target" aria-label="Złap gwiazdkę 4"><svg><use href="#star"/></svg></button>
+    <button class="target" aria-label="Złap gwiazdkę 5"><svg><use href="#star"/></svg></button>
+   </div>
+   <div class="lead">Małe studio.<br>Wielkie <em>psoty.</em>
+    <svg viewBox="0 0 140 18" aria-hidden="true"><path d="M1 12Q58 -2 139 4L98 8L125 10Q57 11 8 17L32 10Z"/></svg>
+   </div>
+   <a class="down" href="#studio" aria-label="Przewiń do sekcji o studiu"><svg><use href="#arrow"/></svg><span>Przewiń</span></a>
+   <div class="hud">
+    <svg class="scribble" viewBox="0 0 65 75" aria-hidden="true"><path d="M56 70C10 58 13 29 30 31C47 34 31 54 17 42Q4 32 10 5M2 14L11 4L18 17" stroke="currentColor" stroke-width="3.1" fill="none" stroke-linecap="round"/></svg>
+    <span id="hint">Złap gwiazdki!</span>
+    <div><svg><use href="#star"/></svg><output id="score" aria-live="polite">0 / 5</output><button aria-label="Zacznij od nowa" id="restart"><svg><use href="#again"/></svg></button></div>
+   </div>
+   <div class="win" aria-live="polite"></div>
+  </div>
+  <div class="iris" aria-hidden="true"></div>
+  <article class="about" id="studio" inert>
+   <div><h2>Cztery osoby.<br><b>Jeden kot.</b></h2>
+   <p>Poznaliśmy się na game jamie we Wrocławiu. Po 48 godzinach mieliśmy grę o kocie, który nie umiał wylądować. Tak narodził się Figiel, a zaraz po nim Hopla Games.</p>
+   <p>Robimy małe gry indie. Z AI testujemy setki pomysłów na poziomy i zachowania postaci. Zostają te, przy których wyrywamy sobie pada z rąk.</p>
+   <a class="pill" href="#gry">Zobacz gry <svg><use href="#arrow"/></svg></a></div>
+   <div class="stack" aria-label="Wybierz grę">
+    <a href="#glebia"><img src="assets/echo.webp" alt="Pogłos"><span>Pogłos</span></a>
+    <a href="#las"><img src="assets/moss.webp" alt="Mech i Miso"><span>Mech i Miso</span></a>
+    <a href="#gry"><img src="assets/rush.webp" alt="Gruchot"><span>Gruchot</span></a>
+   </div>
+  </article>
+ </div>
+</section>
+<section class="reel" id="gry" aria-label="Gry">
+ <div class="pin">
+  <article class="world rush">
+   <img src="assets/rush.webp" loading="lazy" alt="Gołąb w goglach pędzi na deskorolce po dachach">
+   <div class="copy"><h2>Gruchot</h2>
+    <p>Masz skrzydła, ale wolisz deskę. Pędź po dachach, przeskakuj kominy i dowieź ostatni kawałek pizzy, zanim dopadnie cię gang mew.</p>
+    <button class="pill" id="trick">Zrób trik <svg><use href="#arrow"/></svg></button>
+   </div><strong class="trickName"></strong>
+  </article>
+  <article class="world echo" id="glebia" inert>
+   <img src="assets/echo.webp" loading="lazy" alt="Nurek oświetla morską głębinę pod olbrzymią meduzą">
+   <div class="copy"><h2>Pogłos</h2>
+    <p>Kilometr pod powierzchnią oceanu słyszysz własny głos. Nadaje z wraku, który zatonął sto lat temu. Każdy impuls sonaru zdradza twoją pozycję.</p>
+    <button class="pill" id="ping">Wyślij impuls <svg><use href="#arrow"/></svg></button>
+    <div class="reading" role="status"></div>
+   </div>
+  </article>
+  <article class="world moss" id="las" inert>
+   <img src="assets/moss.webp" loading="lazy" alt="Leśny olbrzym niesie bar z ramenem pośród paproci">
+   <div class="copy"><h2>Mech i Miso</h2>
+    <p>Otwórz bar na grzbiecie leśnego olbrzyma. Zbieraj składniki i gotuj zupy z cudzych wspomnień. Każda miska zmienia las.</p>
+    <button class="pill" id="cook">Ugotuj zupę <svg><use href="#arrow"/></svg></button>
+    <div class="reading" role="status"></div>
+   </div>
+  </article>
+  <canvas id="weather" aria-hidden="true"></canvas><div class="gameNav">
+   <a class="round" href="#studio" aria-label="Poprzednia scena"><svg><use href="#arrow"/></svg></a>
+   <div><a href="#gry">Gruchot</a><a href="#glebia">Pogłos</a><a href="#las">Mech i Miso</a></div>
+   <a class="round" href="#glebia" aria-label="Następna scena"><svg><use href="#arrow"/></svg></a>
+  </div>
+ </div>
+</section>
+<section id="lab">
+ <div class="bench">
+  <h2>Creative Lab</h2>
+  <p>Jak rośnie las w <i>Mech i Miso</i>? Rysujemy teren, AI podpowiada układ roślin, a my poprawiamy ścieżki i dobieramy światło. Wypróbuj symulację tego procesu.</p>
+  <div class="switch" aria-label="Etap projektu" role="group"><button>Szkic</button><button>Wariant AI</button><button>Szlif</button></div>
+  <p id="phase" aria-live="polite"></p>
+  <button class="pill" id="generate">Nowy krajobraz <svg><use href="#again"/></svg></button>
+ </div>
+ <div class="display"><canvas id="forest" width="384" height="288" aria-label="Generowany krajobraz lasu w stylu pixel art"></canvas><span></span></div>
+</section>
+<section id="ekipa">
+ <div><h2>Nasza ekipa</h2>
+  <div class="heads" role="group" aria-label="Wybierz osobę z ekipy">
+   <button><span class="portrait p0"></span>Iga</button><button><span class="portrait p1"></span>Olek</button><button><span class="portrait p2"></span>Pola</button><button><span class="portrait p3"></span>Bruno</button>
+  </div>
+  <div id="bio" aria-live="polite"></div>
+ </div>
+ <div class="selected"><div class="portrait"></div></div>
+</section>
+<footer id="kontakt">
+ <div class="outro">
+  <h2>Jest kontakt!</h2>
+  <a href="mailto:hej@hopla.games">hej@hopla.games <svg><use href="#arrow"/></svg></a>
+ </div>
+ <img src="assets/hop.webp" alt="Figiel wraca na start">
+ <div class="bottom"><span>© Hopla Games 2026</span><a href="#start">Na początek <svg><use href="#arrow"/></svg></a></div>
+</footer>
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="paper" aria-hidden="true"></div>
+</body>
+</html>

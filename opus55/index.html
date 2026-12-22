@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MISPRINT — niezależne studio gier, które drukuje światy</title>
+<meta name="description" content="Misprint to czteroosobowe studio gier z Wrocławia. Robimy małe, gęste gry indie i wykorzystujemy AI jak zepsutą risografię: do szczęśliwych pomyłek.">
+<meta name="theme-color" content="#F3EEE3">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%232A45E8' d='M50 8C72 6 92 22 90 46c6 14 0 34-18 42-14 8-32 6-44-2C12 78 6 60 10 44 12 24 30 10 50 8Z'/%3E%3Cpath fill='%23FF3D9A' style='mix-blend-mode:multiply' d='M56 12C78 10 96 26 94 50c6 14 0 34-18 42-14 8-32 6-44-2C16 82 10 64 14 48 16 28 34 14 56 12Z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="blot-shape" viewBox="0 0 100 100">
+      <path d="M50 8C72 6 92 22 90 46c6 14 0 34-18 42-6 3-10 4-14 4l1 6c0 3-5 3-5 0l-1-6c-9 0-18-3-25-8C12 78 6 60 10 44 12 24 30 10 50 8Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- LOADER: calibrating the print drums -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__plates">
+    <svg class="loader__plate p-y" viewBox="0 0 100 100"><use href="#blot-shape"/></svg>
+    <svg class="loader__plate p-a" viewBox="0 0 100 100"><use href="#blot-shape"/></svg>
+    <svg class="loader__plate p-b" viewBox="0 0 100 100"><use href="#blot-shape"/></svg>
+  </div>
+  <div class="loader__txt mono"><span>Kalibruję bębny</span> <b class="loader__pct">00</b>%</div>
+</div>
+
+<!-- fixed print chrome -->
+<div class="grain" aria-hidden="true"></div>
+<div class="cropmarks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="colorbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<canvas class="splat-layer" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"><i class="cursor__a"></i><i class="cursor__b"></i><span class="cursor__label"></span></div>
+<div class="toast mono" role="status" aria-live="polite"></div>
+
+<header class="nav">
+  <a href="#hero" class="logo" aria-label="Misprint — wróć na początek" data-cursor="Góra">
+    <svg class="logo__blot" viewBox="0 0 100 100" aria-hidden="true">
+      <use class="lb-b" href="#blot-shape"/>
+      <use class="lb-a" href="#blot-shape"/>
+      <g class="logo__eyes"><ellipse cx="40" cy="44" rx="8" ry="10"/><ellipse cx="62" cy="44" rx="8" ry="10"/><circle class="pp" cx="42" cy="46" r="4"/><circle class="pp" cx="64" cy="46" r="4"/></g>
+    </svg>
+    <span class="logo__word"><span class="lw-b">MISPRINT</span><span class="lw-a">MISPRINT</span></span>
+  </a>
+  <div class="sheet mono" aria-hidden="true">ARKUSZ <b class="sheet__n">01</b>/06 <span class="sheet__t">Start</span></div>
+  <div class="nav__right">
+    <button class="sound mono" type="button" aria-pressed="false" data-cursor="Dźwięk">
+      <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="sound__label">Dźwięk: wył.</span>
+    </button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-cursor="Menu">
+      <span class="mono">Menu</span><span class="burger__lines" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu główne" hidden>
+  <div class="menu__sheet">
+    <ol class="menu__list">
+      <li><a href="#hero"><span class="mono">01</span><em>Start</em></a></li>
+      <li><a href="#studio"><span class="mono">02</span><em>Studio</em></a></li>
+      <li><a href="#gry"><span class="mono">03</span><em>Gry</em></a></li>
+      <li><a href="#lab"><span class="mono">04</span><em>Lab</em></a></li>
+      <li><a href="#zespol"><span class="mono">05</span><em>Zespół</em></a></li>
+      <li><a href="#kontakt"><span class="mono">06</span><em>Kontakt</em></a></li>
+    </ol>
+    <div class="menu__foot mono">
+      <p>hej@misprint.studio</p>
+      <p>Wrocław, Nadodrze — piwnica z dobrym Wi‑Fi</p>
+      <p class="menu__hint">Psst. Spróbuj wpisać na klawiaturze <kbd>b</kbd><kbd>l</kbd><kbd>o</kbd><kbd>t</kbd>.</p>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 01 HERO ============ -->
+<section id="hero" class="hero" data-sheet="01" data-title="Start" data-inks="#FF3D9A,#2A45E8">
+  <h1 class="sr-only">Misprint — niezależne studio gier wideo, które tworzy gry z pomocą sztucznej inteligencji</h1>
+  <canvas id="heroCanvas" class="hero__canvas" aria-label="Minigra: Blot, kleks z oczami, skacze po literach słowa MISPRINT. Kliknij literę, żeby na nią skoczył."></canvas>
+  <div class="hero__ui">
+    <p class="hero__eyebrow mono"><span>Niezależne studio gier</span><span>Wrocław</span><span>od 2021</span></p>
+    <p class="hero__claim">Robimy gry z&nbsp;błędów,<br>które okazały się <em>lepsze niż plan.</em></p>
+    <div class="hud" aria-live="polite">
+      <p class="hud__title mono">Minigra · <b>Zachlap wszystkie litery</b></p>
+      <ol class="hud__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+      <p class="hud__count"><b class="hud__n">0</b>/8 <span class="hud__shots mono">skoki: <b>0</b></span></p>
+      <p class="hud__help mono"><span class="only-fine">Klik w literę = skok · Przeciągnij = proca</span><span class="only-touch">Stuknij literę, a Blot na nią skoczy</span></p>
+      <button class="hud__reset btn-ink mono" type="button" hidden>Drukuj jeszcze raz</button>
+    </div>
+    <p class="hero__scroll mono"><span class="drop" aria-hidden="true"></span>Przewiń, żeby wejść Blotowi do oka</p>
+  </div>
+</section>
+
+<!-- ============ 02 STUDIO ============ -->
+<section id="studio" class="studio" data-sheet="02" data-title="Studio" data-inks="#FF3D9A,#FFD23F">
+  <div class="manifest">
+    <h2 class="manifest__text" data-split>Jesteśmy czwórką ludzi i&nbsp;jedną maszyną, która myli się w&nbsp;bardzo ciekawy sposób. Nie&nbsp;poprawiamy jej&nbsp;błędów. Gramy w&nbsp;nie.</h2>
+  </div>
+
+  <div class="rules">
+    <article class="rule">
+      <span class="rule__n" aria-hidden="true">01</span>
+      <h3 class="rule__h">Błąd to&nbsp;brief.</h3>
+      <p>Kiedy model wypluwa coś dziwnego, nie kasujemy tego. Pytamy: w&nbsp;co da się w&nbsp;to zagrać? Połowa naszych mechanik zaczęła się od wygenerowanej pomyłki.</p>
+    </article>
+    <article class="rule">
+      <span class="rule__n" aria-hidden="true">02</span>
+      <h3 class="rule__h">Maszyna szkicuje, człowiek decyduje.</h3>
+      <p>AI daje nam sto wersji postaci w&nbsp;minutę. Dobra jest zawsze ta jedna, nad którą ktoś z&nbsp;nas siedział do&nbsp;trzeciej w&nbsp;nocy z&nbsp;tabletem.</p>
+    </article>
+    <article class="rule">
+      <span class="rule__n" aria-hidden="true">03</span>
+      <h3 class="rule__h">Małe, ale gęste.</h3>
+      <p>Robimy gry na jeden wieczór, o&nbsp;których myśli się przez tydzień. Bez sezonowych przepustek, bez skrzynek z&nbsp;łupami, bez wypełniaczy.</p>
+    </article>
+  </div>
+
+  <svg class="drips" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path class="drips__b" d=""/>
+    <path class="drips__a" d=""/>
+  </svg>
+</section>
+
+<section id="historia" class="history" data-sheet="02" data-title="Historia" data-inks="#FF3D9A,#2A45E8">
+  <header class="history__head">
+    <p class="label mono">Odbitki próbne · 2021–2026</p>
+    <h2 class="big">Krótka historia <span class="wd">długich</span> nocy</h2>
+  </header>
+  <div class="history__track">
+    <svg class="history__svg" aria-hidden="true">
+      <path class="hp-b"/><path class="hp-a"/>
+      <g class="history__blot">
+        <use href="#blot-shape" x="-22" y="-22" width="44" height="44" class="hb-b"/>
+        <use href="#blot-shape" x="-20" y="-24" width="44" height="44" class="hb-a"/>
+        <circle cx="-4" cy="-6" r="4.2" fill="#F3EEE3"/><circle cx="7" cy="-6" r="4.2" fill="#F3EEE3"/>
+        <circle cx="-3" cy="-5" r="2" fill="#1A1726"/><circle cx="8" cy="-5" r="2" fill="#1A1726"/>
+      </g>
+    </svg>
+    <ol class="history__list">
+      <li class="milestone"><span class="milestone__y">2021</span><h3>Piwnica, game jam i&nbsp;zepsuta risografia</h3><p>Czworo znajomych z&nbsp;czterech światów (kod, ilustracja, uczenie maszynowe, muzyka) robi w&nbsp;48 godzin grę na jamie. Plakat drukujemy na pożyczonej risografii, która drukuje z&nbsp;przesunięciem. Plakat zbiera więcej uwagi niż gra. Nazwa zostaje.</p></li>
+      <li class="milestone"><span class="milestone__y">2022</span><h3>Rodzi się Blot</h3><p>Nasz model do&nbsp;generowania sprite’ów miał narysować rycerza. Wypluł kleks z&nbsp;oczami. Rycerz poszedł do&nbsp;kosza, kleks został maskotką i&nbsp;dostał własny kubek.</p></li>
+      <li class="milestone"><span class="milestone__y">2024</span><h3>Sourdough Uprising na Steamie</h3><p>Pierwsza komercyjna gra. 94% pozytywnych recenzji, 41&nbsp;tysięcy rewolucyjnych zakwasów i&nbsp;jeden obrażony piekarz z&nbsp;Poznania.</p></li>
+      <li class="milestone"><span class="milestone__y">2026</span><h3>Dziś</h3><p>Dwie gry w&nbsp;produkcji, własne narzędzia AI do&nbsp;prototypowania i&nbsp;wciąż cztery osoby przy jednym stole. Tak ma zostać.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 03 GAMES ============ -->
+<section id="gry" class="games" data-sheet="03" data-title="Gry" data-inks="#FF3D9A,#2A45E8">
+  <header class="games__intro">
+    <h2 class="big games__title"><span class="gt-line">Trzy gry.</span><span class="gt-line">Trzy zestawy <span class="wd">bębnów.</span></span></h2>
+    <p class="games__lead">W&nbsp;risografii każdy kolor to&nbsp;osobny bęben z&nbsp;farbą. My każdemu światu dajemy własny zestaw. Przewijaj dalej: zmieniamy farbę.</p>
+  </header>
+
+  <div class="games__pin">
+    <div class="games__track">
+
+      <article class="world world--moth" data-inks="#FFE14A,#2EC4B6" data-world="moth">
+        <canvas class="world__cv" aria-label="Interaktywna scena gry Mothlight: kursor jest światłem, ćmy lecą za nim."></canvas>
+        <p class="world__tip mono"><span class="only-fine">Rusz kursorem — jesteś światłem. Kliknij, żeby błysnąć.</span><span class="only-touch">Dotknij — jesteś światłem.</span></p>
+        <div class="world__info">
+          <p class="world__no mono">Gra 01 · Bębny: żółty fluo + morski</p>
+          <h3 class="world__name"><span>MOTH</span><span>LIGHT</span></h3>
+          <p class="world__log">Jesteś światłem. Ćmy ci ufają. Burza nie.</p>
+          <p class="world__desc">Atmosferyczna gra logiczna o&nbsp;latarni, która prowadzi rój ciem przez sztorm na Bałtyku. Każda burza jest generowana przez model pogody uczony na zapisach dziennika latarnika z&nbsp;Helu, więc żadne dwie noce nie są takie same.</p>
+          <dl class="world__meta mono"><div><dt>Gatunek</dt><dd>puzzle / nastrój</dd></div><div><dt>Platformy</dt><dd>PC, Switch</dd></div><div><dt>Status</dt><dd>wczesny dostęp, wiosna 2027</dd></div></dl>
+          <div class="world__actions">
+            <button class="btn-wish mono" type="button" data-game="mothlight" aria-pressed="false"><span class="btn-wish__t">Dodaj do listy życzeń</span></button>
+            <button class="btn-enter mono" type="button">Wejdź do świata</button>
+          </div>
+        </div>
+        <button class="world__exit mono" type="button">Wyjdź ze świata <kbd>Esc</kbd></button>
+      </article>
+
+      <article class="world world--dough" data-inks="#FF6A2B,#7A2E3A" data-world="dough">
+        <canvas class="world__cv" aria-label="Interaktywna scena gry Sourdough Uprising: zakwas reaguje na ugniatanie i karmienie."></canvas>
+        <p class="world__tip mono"><span class="only-fine">Najedź, żeby ugniatać. Kliknij, żeby nakarmić.</span><span class="only-touch">Stuknij, żeby nakarmić zakwas.</span></p>
+        <div class="dough-bubble" aria-live="polite"></div>
+        <div class="world__info">
+          <p class="world__no mono">Gra 02 · Bębny: pomarańcz + burgund</p>
+          <h3 class="world__name"><span>SOUR</span><span>DOUGH</span><span class="sm">Uprising</span></h3>
+          <p class="world__log">Hodujesz zakwas. Zakwas ma ambicje polityczne.</p>
+          <p class="world__desc">Przytulna strategia o&nbsp;kuchni, w&nbsp;której bochenki zakładają partie. Karmisz, ugniatasz, negocjujesz z&nbsp;drożdżami. Przemówienia i&nbsp;manifesty każdego zakwasu pisze model językowy, a&nbsp;my tylko pilnujemy, żeby nie przejął piekarnika.</p>
+          <dl class="world__meta mono"><div><dt>Gatunek</dt><dd>cozy strategia</dd></div><div><dt>Platformy</dt><dd>PC, Mac, Steam Deck</dd></div><div><dt>Status</dt><dd>wydana, 94% pozytywnych</dd></div></dl>
+          <div class="world__actions">
+            <button class="btn-wish mono" type="button" data-game="sourdough" aria-pressed="false"><span class="btn-wish__t">Dodaj do listy życzeń</span></button>
+            <button class="btn-enter mono" type="button">Wejdź do świata</button>
+          </div>
+        </div>
+        <button class="world__exit mono" type="button">Wyjdź ze świata <kbd>Esc</kbd></button>
+      </article>
+
+      <article class="world world--moon" data-inks="#63F2C6,#B79CFF" data-world="moon">
+        <canvas class="world__cv" aria-label="Interaktywna scena gry Paper Moon Motel: kursor przesuwa światło na księżycu, okna motelu kryją sny gości."></canvas>
+        <p class="world__tip mono"><span class="only-fine">Kursor to słońce. Kliknij okno, żeby podejrzeć sen.</span><span class="only-touch">Stuknij okno, żeby podejrzeć sen.</span></p>
+        <div class="dream" aria-live="polite"><b class="dream__room mono"></b><span class="dream__txt"></span></div>
+        <div class="world__info">
+          <p class="world__no mono">Gra 03 · Bębny: miętowy + lawenda</p>
+          <h3 class="world__name"><span>PAPER</span><span>MOON</span><span class="sm">Motel</span></h3>
+          <p class="world__log">Dziesięć pokoi. Dziesięć cudzych snów. Zero zameldowanych.</p>
+          <p class="world__desc">Narracyjna eksploracja w&nbsp;motelu na Księżycu. Każdy pokój to&nbsp;sen gościa, złożony przez AI z&nbsp;jego dziennika, a&nbsp;potem przepisany ręcznie przez nas, zdanie po zdaniu. Przewracasz kartki, a&nbsp;Księżyc przewraca się razem z&nbsp;nimi.</p>
+          <dl class="world__meta mono"><div><dt>Gatunek</dt><dd>narracja / eksploracja</dd></div><div><dt>Platformy</dt><dd>PC, iPad</dd></div><div><dt>Status</dt><dd>w produkcji, 2027</dd></div></dl>
+          <p class="dream__count mono">Odkryte sny: <b>0</b>/10</p>
+          <div class="world__actions">
+            <button class="btn-wish mono" type="button" data-game="papermoon" aria-pressed="false"><span class="btn-wish__t">Dodaj do listy życzeń</span></button>
+            <button class="btn-enter mono" type="button">Wejdź do świata</button>
+          </div>
+        </div>
+        <button class="world__exit mono" type="button">Wyjdź ze świata <kbd>Esc</kbd></button>
+      </article>
+
+    </div>
+    <div class="games__progress mono" aria-hidden="true"><span>01</span><i><b></b></i><span>03</span></div>
+  </div>
+</section>
+
+<!-- ============ 04 LAB ============ -->
+<section id="lab" class="lab" data-sheet="04" data-title="Creative Lab" data-inks="#00A95C,#FF3D9A">
+  <div class="lab__pin">
+    <canvas class="lab__cv" aria-label="Trójwymiarowa postać generowana z opisu. Przeciągnij, żeby obrócić."></canvas>
+    <div class="lab__head">
+      <h2 class="lab__title">Jak <span class="wd">drukujemy</span> postać</h2>
+      <p class="lab__lead">Tak naprawdę wygląda nasz proces. Wpisz opis, a&nbsp;potem przewijaj: od szumu, przez formę i&nbsp;siatkę, aż do&nbsp;wydruku. Na końcu zawsze wchodzi człowiek.</p>
+    </div>
+    <form class="prompt" autocomplete="off">
+      <label class="prompt__label mono" for="promptIn">Prompt</label>
+      <div class="prompt__row">
+        <input id="promptIn" class="prompt__in" type="text" maxlength="80" value="nieśmiały grzybowy rycerz, który boi się deszczu" spellcheck="false">
+        <button class="prompt__go btn-ink mono" type="submit">Generuj</button>
+      </div>
+      <div class="prompt__chips">
+        <button type="button" class="chip mono">kot-astronauta z trzema oczami</button>
+        <button type="button" class="chip mono">smok, który boi się ognia</button>
+        <button type="button" class="chip mono">robot-ogrodnik z antenką</button>
+        <button type="button" class="chip mono">duch starej biblioteki</button>
+        <button type="button" class="chip mono">ryba, która chce latać</button>
+      </div>
+    </form>
+    <ol class="stages mono" aria-label="Etapy procesu">
+      <li data-s="0"><b>01</b> Szum<span>losowe ziarno z promptu</span></li>
+      <li data-s="1"><b>02</b> Forma<span>model składa sylwetkę</span></li>
+      <li data-s="2"><b>03</b> Siatka<span>topologia do animacji</span></li>
+      <li data-s="3"><b>04</b> Druk<span>nasz shader risografii</span></li>
+      <li data-s="4"><b>05</b> Ręka<span>poprawki człowieka</span></li>
+    </ol>
+    <aside class="card mono" aria-live="polite">
+      <p class="card__seed">SEED <b>#0000</b></p>
+      <p class="card__name">—</p>
+      <p class="card__cls">—</p>
+      <ul class="card__stats"></ul>
+    </aside>
+    <div class="notes" aria-hidden="true">
+      <p class="note note--1">ręcznie: większe oczy,<br>mniej „AI‑gładkości”</p>
+      <p class="note note--2">ręcznie: przesunięty<br>bęben, bo tak ładniej</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 TEAM ============ -->
+<section id="zespol" class="team" data-sheet="05" data-title="Zespół" data-inks="#FF6A2B,#2A45E8">
+  <header class="team__head">
+    <h2 class="team__title"><span class="blink mono" aria-hidden="true">▶ P1</span> Wybierz postać</h2>
+  </header>
+  <div class="select">
+    <div class="select__stage" aria-hidden="true">
+      <div class="select__spot"></div>
+      <div class="select__portrait"></div>
+      <div class="select__podium"></div>
+    </div>
+    <div class="select__info" aria-live="polite">
+      <p class="select__cls mono"></p>
+      <h3 class="select__name"></h3>
+      <p class="select__alias mono"></p>
+      <ul class="select__stats mono"></ul>
+      <div class="select__skill"><p class="mono">Umiejętność specjalna</p><p class="select__sk"></p></div>
+      <div class="select__weak"><p class="mono">Słabość</p><p class="select__wk"></p></div>
+      <p class="select__quote"></p>
+    </div>
+  </div>
+  <div class="roster" role="listbox" aria-label="Członkowie zespołu"></div>
+  <p class="team__help mono"><span class="only-fine">← → wybierz · Enter zatwierdź</span><span class="only-touch">Stuknij portret, żeby wybrać</span></p>
+</section>
+
+<!-- ============ 06 CONTACT ============ -->
+<section id="kontakt" class="contact" data-sheet="06" data-title="Kontakt" data-inks="#FF3D9A,#2A45E8">
+  <h2 class="contact__title" aria-label="Zróbmy coś dziwnego"><span class="ct-line">ZRÓBMY COŚ</span><span class="ct-line">DZIWNEGO.</span></h2>
+
+  <div class="order">
+    <div class="printer" aria-hidden="true"><div class="printer__slot"></div><p class="printer__lbl mono">MISPRINT RZ‑370 · gotowa</p></div>
+    <form class="sheetform" novalidate>
+      <div class="sheetform__head mono"><span>Zlecenie druku nr <b class="order-no">0042</b></span><span>2 kolory · A4 · bez szablonu</span></div>
+      <fieldset class="topics"><legend class="mono">O czym gadamy?</legend>
+        <label><input type="radio" name="topic" value="Współpraca" checked><span>Współpraca</span></label>
+        <label><input type="radio" name="topic" value="Praca u was"><span>Praca u&nbsp;was</span></label>
+        <label><input type="radio" name="topic" value="Prasa"><span>Prasa</span></label>
+        <label><input type="radio" name="topic" value="Po prostu cześć"><span>Po prostu cześć</span></label>
+      </fieldset>
+      <div class="field"><label for="fName" class="mono">Imię</label><input id="fName" name="name" required maxlength="60" autocomplete="name"></div>
+      <div class="field"><label for="fMail" class="mono">E‑mail</label><input id="fMail" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+      <div class="field field--msg"><label for="fMsg" class="mono">Wiadomość</label><textarea id="fMsg" name="msg" rows="4" required maxlength="1500" placeholder="Np. mamy pomysł na grę o latającym tramwaju…"></textarea></div>
+      <p class="sheetform__err mono" role="alert"></p>
+      <button class="hold mono" type="submit" data-cursor="Trzymaj">
+        <span class="hold__fill" aria-hidden="true"></span>
+        <span class="hold__t">Przytrzymaj, żeby wydrukować</span>
+      </button>
+      <p class="sheetform__note mono">Po wydruku otworzymy Twój program pocztowy z gotową wiadomością. Nic nie wysyłamy za Twoimi plecami.</p>
+    </form>
+    <div class="receipt mono" aria-live="polite" hidden></div>
+  </div>
+
+  <div class="direct">
+    <p class="mono">Wolisz po staremu?</p>
+    <button class="copymail" type="button" data-cursor="Kopiuj">hej@misprint.studio</button>
+  </div>
+
+  <div class="finale">
+    <div class="finale__word" aria-hidden="true">
+      <span class="fw-b">MISPRINT</span><span class="fw-a">MISPRINT</span>
+      <div class="sleeper">
+        <svg viewBox="0 0 100 100"><use href="#blot-shape" class="sl-b" x="-3"/><use href="#blot-shape" class="sl-a" x="3"/>
+          <path class="sl-eye" d="M30 48q8 6 16 0M56 48q8 6 16 0"/></svg>
+        <span class="zzz mono">z<b>z</b><i>z</i></span>
+      </div>
+    </div>
+    <p class="finale__txt">Koniec arkusza. Teraz wszystko jest w&nbsp;rejestrze.<br>No, prawie.</p>
+    <button class="rewind btn-ink mono" type="button" data-cursor="Wróć">Przewiń taśmę na początek</button>
+  </div>
+
+  <footer class="foot mono">
+    <span>© 2026 Misprint Studio sp.&nbsp;z&nbsp;o.o.</span>
+    <span>Wydrukowano w przeglądarce. Dwa kolory, zero szablonów.</span>
+    <button class="secret-mark" type="button" aria-label="Znacznik pasowania">⌖</button>
+  </footer>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" integrity="sha384-B2WBjDzEjJpYvhmi2UyEn7rektqkf5suS6sNoyyrf0EBAwBHdkiXxIlU0V5Ru2ed" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" integrity="sha384-RRHfJ6w1mTlKUBMYT/hvnRiOzEB/vyRV3DrQOseb6oYfvaZSfdd0byS4bHps0k2R" crossorigin="anonymous"></script>
+<script src="js/core.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/worlds.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/team.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>
